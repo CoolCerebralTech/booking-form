@@ -302,15 +302,9 @@ function BookingForm({ onBack, onCreate }) {
   const [date, setDate]               = useState("");
   const [time, setTime]               = useState("");
   const [price, setPrice]             = useState("");
-  const [methods, setMethods]         = useState(["mpesa"]);
+  const [method, setMethod]           = useState("mpesa");
   const [errors, setErrors]           = useState({});
   const [submitted, setSubmitted]     = useState(false);
-
-  const toggleMethod = (id) => {
-    setMethods((prev) =>
-      prev.includes(id) ? prev.filter((m) => m !== id) : [...prev, id]
-    );
-  };
 
   const validate = () => {
     const e = {};
@@ -319,7 +313,7 @@ function BookingForm({ onBack, onCreate }) {
     if (!duration || duration < 1) e.duration = "Duration must be at least 1";
     if (!date) e.date = "Pick a date";
     if (!price || Number(price) <= 0) e.price = "Enter a valid price";
-    if (methods.length === 0) e.methods = "Select at least one payment method";
+    if (!method) e.method = "Select a payment method";
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -334,7 +328,7 @@ function BookingForm({ onBack, onCreate }) {
       unit: durationUnit === "Hours" ? "per hour" : "per day",
       status: "active",
       bookings: 0,
-      methods,
+      methods: [method],
     });
     setSubmitted(true);
   };
@@ -348,7 +342,7 @@ function BookingForm({ onBack, onCreate }) {
     setDate("");
     setTime("");
     setPrice("");
-    setMethods(["mpesa"]);
+    setMethod("mpesa");
     setErrors({});
     setSubmitted(false);
   };
@@ -543,21 +537,20 @@ function BookingForm({ onBack, onCreate }) {
             </div>
             <div>
               <label className="text-xs mb-1.5 block" style={{ color: "var(--text-muted)" }}>
-                Accepted payment methods
+                Payment method
               </label>
               <div className="grid grid-cols-3 gap-2">
                 {PAY_METHODS.map((m) => {
                   const Icon = m.icon;
-                  const active = methods.includes(m.id);
                   return (
                     <button
                       key={m.id}
-                      onClick={() => toggleMethod(m.id)}
+                      onClick={() => setMethod(m.id)}
                       className="pay-chip flex flex-col items-center gap-1.5 py-2.5 rounded-lg text-xs font-medium"
                       style={{
-                        background: active ? "rgba(53,196,138,0.12)" : "var(--surface-2)",
-                        border: active ? "1px solid var(--accent-dim)" : "1px solid var(--border)",
-                        color: active ? "var(--accent)" : "var(--text-muted)",
+                        background: m.id === method ? "rgba(53,196,138,0.12)" : "var(--surface-2)",
+                        border: m.id === method ? "1px solid var(--accent-dim)" : "1px solid var(--border)",
+                        color: m.id === method ? "var(--accent)" : "var(--text-muted)",
                       }}
                     >
                       <Icon size={16} />
@@ -566,7 +559,7 @@ function BookingForm({ onBack, onCreate }) {
                   );
                 })}
               </div>
-              {errors.methods && <p className="text-xs mt-1" style={{ color: "var(--danger)" }}>{errors.methods}</p>}
+              {errors.method && <p className="text-xs mt-1" style={{ color: "var(--danger)" }}>{errors.method}</p>}
             </div>
           </section>
         </div>
