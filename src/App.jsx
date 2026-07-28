@@ -644,7 +644,7 @@ export default function App() {
         className="bk-root w-full h-screen"
         style={{ fontFamily: "Inter, system-ui, sans-serif" }}
       >
-        <div className="w-full h-full max-w-6xl mx-auto flex flex-col">
+        <div className="w-full h-full flex flex-col">
           {view === "dashboard" ? (
             <Dashboard
               listings={listings}
