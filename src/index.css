@@ -1,1 +1,591 @@
 @import "tailwindcss";
+
+/* ============================================================
+   PayMate — iOS Liquid Glass Design System
+   Matched to Kinsley's reference (home.html)
+   ============================================================ */
+
+:root {
+  /* Primary green */
+  --green: #22c55e;
+  --green-light: #34c759;
+  --green-mid: #2fbe58;
+  --green-deep: #16803d;
+
+  /* Text */
+  --text-primary: #000000;
+  --text-secondary: #3a3a3c;
+  --text-tertiary: #8e8e93;
+  --text-muted: #6b7280;
+
+  /* Surfaces */
+  --bg-body: #f5f5f7;
+  --bg-card: rgba(255, 255, 255, 0.72);
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-2: rgba(255, 255, 255, 0.64);
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.12);
+
+  /* Glass tokens */
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-bg-card: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-border-inner: rgba(255, 255, 255, 0.25);
+  --glass-shadow: 0 8px 32px rgba(0,0,0,0.10);
+  --glass-blur: blur(24px) saturate(180%);
+
+  /* Themed glass surfaces (mapped by JS) */
+  --glass-card: rgba(255, 255, 255, 0.72);
+  --glass-header: rgba(255, 255, 255, 0.72);
+  --glass-sidebar: rgba(255, 255, 255, 0.72);
+  --glass-nav: rgba(255, 255, 255, 0.72);
+  --glass-input: rgba(118, 118, 128, 0.08);
+  --glass-sheet: rgba(255, 255, 255, 0.95);
+
+  /* Nav glass gradient */
+  --nav-bg: linear-gradient(135deg, rgba(34,197,94,0.12) 0%, rgba(34,197,94,0.04) 40%, rgba(255,255,255,0.6) 80%, rgba(255,255,255,0.7) 100%);
+
+  /* Accent */
+  --accent: #22c55e;
+  --accent-dark: #34c759;
+  --accent-dim: #28A745;
+  --accent-light: rgba(34, 197, 94, 0.15);
+  --gold: #FF9500;
+  --danger: #FF3B30;
+
+  /* Pill */
+  --pill-bg: rgba(34, 197, 94, 0.15);
+  --pill-text: #16a34a;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.04), 0 0 0 0.5px rgba(0,0,0,0.04);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.08), 0 0 0 0.5px rgba(0,0,0,0.04);
+  --shadow-lg: 0 24px 48px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.04);
+  --shadow-green: 0 8px 32px rgba(34, 197, 94, 0.18);
+
+  /* Radius */
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* Text semantic */
+  --text: #1c1c1e;
+  --text-muted-2: #8E8E93;
+
+  /* Sheet */
+  --sheet-bg: rgba(255, 255, 255, 0.95);
+  --sheet-blur: blur(40px) saturate(200%);
+
+  /* Icon material */
+  --icon-fill: var(--green);
+  --icon-edge: color-mix(in srgb, var(--green) 45%, black 55%);
+  --icon-outline: color-mix(in srgb, var(--green-deep) 70%, black 30%);
+  --icon-screen: color-mix(in srgb, var(--green) 12%, white 88%);
+  --icon-key: color-mix(in srgb, var(--green) 8%, white 92%);
+}
+
+/* ============================================================
+   DARK THEME
+   ============================================================ */
+[data-theme="dark"] {
+  --green: #34c759;
+  --text-primary: #ffffff;
+  --text-secondary: #e5e5e7;
+  --text-tertiary: #a1a1a6;
+  --text-muted: #d1d1d6;
+
+  --bg-body: #000000;
+  --bg-card: rgba(28, 28, 30, 0.72);
+  --surface: rgba(28, 28, 30, 0.86);
+  --surface-2: rgba(28, 28, 30, 0.72);
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.15);
+
+  --glass-bg: rgba(20, 28, 45, 0.60);
+  --glass-bg-card: rgba(28, 28, 30, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-inner: rgba(255, 255, 255, 0.06);
+  --glass-shadow: 0 8px 32px rgba(0,0,0,0.50);
+
+  --glass-card: rgba(28, 28, 30, 0.72);
+  --glass-header: rgba(0, 0, 0, 0.25);
+  --glass-sidebar: rgba(28, 28, 30, 0.72);
+  --glass-nav: rgba(0, 0, 0, 0.5);
+  --glass-input: rgba(255, 255, 255, 0.06);
+  --glass-sheet: rgba(28, 28, 30, 0.95);
+
+  --nav-bg: linear-gradient(135deg, rgba(34,197,94,0.20) 0%, rgba(34,197,94,0.06) 40%, rgba(28,28,30,0.7) 80%, rgba(28,28,30,0.8) 100%);
+
+  --accent: #34c759;
+  --accent-dark: #34c759;
+  --accent-dim: #2fbe58;
+  --accent-light: rgba(52, 199, 89, 0.15);
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.3), 0 0 0 0.5px rgba(255,255,255,0.05);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.4), 0 0 0 0.5px rgba(255,255,255,0.05);
+  --shadow-lg: 0 24px 48px rgba(0,0,0,0.5), 0 0 0 0.5px rgba(255,255,255,0.05);
+  --shadow-green: 0 8px 32px rgba(52, 199, 89, 0.15);
+
+  --pill-bg: rgba(52, 199, 89, 0.15);
+  --pill-text: #34c759;
+
+  --text: #f5f5f7;
+  --text-muted-2: #8E8E93;
+
+  --sheet-bg: rgba(28, 28, 30, 0.92);
+  --sheet-blur: blur(40px) saturate(180%);
+
+  --icon-edge: #04150b;
+  --icon-screen: color-mix(in srgb, var(--green) 12%, #cfe9d8 88%);
+  --icon-key: color-mix(in srgb, var(--green) 10%, #d7ece0 90%);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  background: var(--bg-body);
+  color: var(--text-primary);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--text-tertiary); border-radius: 99px; }
+
+html, body, #root { height: 100%; }
+
+/* ============================================================
+   PAYMATE LOGO
+   ============================================================ */
+.logo-wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  z-index: 1;
+}
+.logo-row {
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  padding-bottom: 2px;
+}
+.logo-p {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--text-primary);
+  margin-right: 1px;
+}
+.logo-ymate {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--text-primary);
+}
+.logo-ymate.green {
+  color: var(--green);
+}
+.logo-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 1px;
+  width: 20px;
+  height: 20px;
+}
+.logo-symbol svg { width: 100%; height: 100%; display: block; }
+.logo-tagline {
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.logo-tagline-line {
+  height: 1px;
+  width: 12px;
+  background: linear-gradient(90deg, transparent, var(--green));
+  border-radius: 1px;
+  opacity: 0.7;
+}
+.logo-tagline-line.right {
+  background: linear-gradient(90deg, var(--green), transparent);
+  width: 12px;
+}
+
+/* ============================================================
+   GGLASS NAV (44px top nav)
+   ============================================================ */
+.topnav {
+  background: var(--nav-bg);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 0.5px solid rgba(34, 197, 94, 0.15);
+  box-shadow: 0 1px 0 rgba(34, 197, 94, 0.05);
+}
+[data-theme="dark"] .topnav {
+  border-bottom-color: rgba(52, 199, 89, 0.20);
+}
+
+/* Nav links */
+.nav-link {
+  transition: all 0.2s ease;
+  color: var(--text-secondary);
+  padding: 8px 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.nav-link:hover { color: var(--text-primary); background: rgba(34, 197, 94, 0.10); }
+
+/* ============================================================
+   BUTTONS — iOS 26 Liquid Glass
+   ============================================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(180deg, #3DD968 0%, #2FBE58 55%, #24A34A 100%);
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 13px 28px;
+  border-radius: 18px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.25s ease;
+  text-decoration: none;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.35) inset,
+    0 -6px 12px rgba(0,0,0,0.12) inset,
+    0 8px 20px rgba(46,163,74,0.35);
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 58%);
+  pointer-events: none;
+}
+.btn-primary > * { position: relative; z-index: 1; }
+.btn-primary:hover {
+  transform: scale(1.02);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.4) inset,
+    0 -6px 12px rgba(0,0,0,0.12) inset,
+    0 12px 28px rgba(46,163,74,0.45);
+}
+.btn-primary:active {
+  transform: scale(0.96);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.2) inset,
+    0 4px 10px rgba(46,163,74,0.25);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 13px 28px;
+  border-radius: 18px;
+  border: 0.5px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease;
+  text-decoration: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+}
+.btn-secondary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 58%);
+  pointer-events: none;
+}
+.btn-secondary > * { position: relative; z-index: 1; }
+.btn-secondary:hover {
+  transform: scale(1.02);
+  background: var(--surface-2);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.10);
+}
+.btn-secondary:active { transform: scale(0.96); }
+
+/* ============================================================
+   GLASS CARDS
+   ============================================================ */
+.glass-card {
+  background: var(--glass-bg-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: 22px;
+  border: 0.5px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-border-inner);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.glass-card:active { transform: scale(0.974); }
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0) 58%);
+  pointer-events: none;
+}
+.glass-card > * { position: relative; z-index: 1; }
+
+/* ============================================================
+   BOTTOM SHEET (iOS style — mobile only)
+   ============================================================ */
+.bottom-sheet-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+.bottom-sheet {
+  background: var(--sheet-bg);
+  backdrop-filter: var(--sheet-blur);
+  -webkit-backdrop-filter: var(--sheet-blur);
+  border-radius: 28px 28px 0 0;
+  padding: 12px 24px 32px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 -8px 40px rgba(0,0,0,0.15);
+  border: 0.5px solid var(--glass-border);
+  border-bottom: none;
+  animation: sheetSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  position: relative;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.bottom-sheet .handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(120, 120, 128, 0.32);
+  margin: 8px auto 12px;
+  flex-shrink: 0;
+}
+
+@keyframes sheetSlideUp {
+  from { opacity: 0; transform: translateY(40px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Desktop centered modal */
+@media (min-width: 768px) {
+  .bottom-sheet-overlay {
+    align-items: center;
+  }
+  .bottom-sheet {
+    border-radius: 28px;
+    max-width: 440px;
+    border: 0.5px solid var(--glass-border);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+  }
+}
+
+/* ============================================================
+   THEME TOGGLE — Segmented Control (desktop only)
+   ============================================================ */
+.theme-segmented {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: rgba(118, 118, 128, 0.12);
+  border: 0.5px solid var(--border);
+  border-radius: 20px;
+  padding: 2px;
+}
+.theme-segmented button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 28px;
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  color: var(--text-tertiary);
+}
+.theme-segmented button.active {
+  background: linear-gradient(135deg, #3DD968, #2FBE58);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(52, 199, 89, 0.35);
+}
+
+/* ============================================================
+   FORM INPUTS
+   ============================================================ */
+.field-input {
+  background: var(--glass-input);
+  border: 0.5px solid var(--border);
+  color: var(--text-primary);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+  font-family: inherit;
+  font-size: 15px;
+}
+.field-input:focus {
+  border-color: rgba(52, 199, 89, 0.4);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.12);
+}
+.field-input.err { border-color: var(--danger); }
+.field-input::placeholder { color: var(--text-tertiary); }
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes sheetUp {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeIn 0.3s ease; }
+.fade-up { animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.slide-up { animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.pop-in { animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.slide-in { animation: slideIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.sheet-up { animation: sheetUp 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* ============================================================
+   INTERACTIVE HELPERS
+   ============================================================ */
+.cat-row { transition: background 120ms ease; cursor: pointer; }
+.cat-row:hover { background: var(--glass-input); }
+
+.stepper-btn { transition: background 120ms ease, transform 100ms ease; cursor: pointer; }
+.stepper-btn:active { transform: scale(0.9); }
+
+.pay-chip { transition: all 150ms ease; white-space: nowrap; cursor: pointer; }
+
+.submit-btn {
+  transition: transform 100ms ease, box-shadow 150ms ease;
+  cursor: pointer;
+  font-family: inherit;
+}
+.submit-btn:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(52, 199, 89, 0.4);
+}
+
+.chip-btn { transition: all 150ms ease; cursor: pointer; }
+
+.listing-card { transition: border-color 150ms ease, transform 100ms ease, box-shadow 150ms ease; cursor: pointer; }
+.listing-card:active { transform: scale(0.985); }
+.listing-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.fab-btn { transition: transform 100ms ease, box-shadow 150ms ease; cursor: pointer; }
+.fab-btn:hover { transform: translateY(-1px); }
+
+.nav-item { transition: color 120ms ease, background 120ms ease; cursor: pointer; }
+.nav-item:hover { background: rgba(34, 197, 94, 0.08); }
+.nav-item.active { color: var(--green); background: rgba(52, 199, 89, 0.10); }
+
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* Focus visible */
+input:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .slide-up, .pop-in, .fade-in, .slide-in, .fade-up, .sheet-up,
+  .stepper-btn, .submit-btn, .fab-btn, .listing-card, .glass-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Mobile button sizing */
+@media (max-width: 640px) {
+  .btn-primary, .btn-secondary {
+    padding: 12px 16px;
+    font-size: 14px;
+    width: 100%;
+    border-radius: 16px;
+  }
+}
+
+/* Safe area for iOS */
+@supports (padding: max(0px)) {
+  .mobile-nav-safe {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .topnav-safe {
+    padding-top: max(0px, env(safe-area-inset-top));
+  }
+}
