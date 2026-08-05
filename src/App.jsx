@@ -10,7 +10,6 @@ import {
   X, Search, Plus, Bell, TrendingUp, Wallet, User, Sun, Moon, Monitor,
 } from "lucide-react";
 
-/* ---------- Sectors ---------- */
 const SECTORS = {
   hospitality:  { label: "Hospitality",      color: "#FF9500" },
   workspace:    { label: "Workspace",        color: "#007AFF" },
@@ -19,7 +18,6 @@ const SECTORS = {
   home:         { label: "Home Services",     color: "#34C759" },
 };
 
-/* ---------- Categories ---------- */
 const CATEGORIES = [
   { id: "airbnb",      label: "Airbnb & Short-Term Rental",   icon: Home,           sector: "hospitality"  },
   { id: "hotel",       label: "Hotel & Hospitality",          icon: Landmark,       sector: "hospitality"  },
@@ -45,14 +43,12 @@ const CATEGORIES = [
 
 const catById = (id) => CATEGORIES.find((c) => c.id === id);
 
-/* ---------- Payment Methods ---------- */
 const PAY_METHODS = [
   { id: "mpesa", label: "M-Pesa", icon: Smartphone },
   { id: "card",  label: "Card",    icon: CreditCard },
   { id: "cash",  label: "Cash",    icon: Banknote  },
 ];
 
-/* ---------- Demo Listings / Bookings ---------- */
 const DEMO_LISTINGS = [
   { id: "l1", name: "Sparkle Wash Kilimani",     categoryId: "carwash",   price: 800,  unit: "per wash",    status: "active", bookings: 34, methods: ["mpesa", "cash"], desc: "High quality hand wash, vacuuming, and body wax. Average turnaround time 45 minutes." },
   { id: "l2", name: "Kilifi Beach Cottage",      categoryId: "airbnb",    price: 6500, unit: "per night",   status: "active", bookings: 12, methods: ["mpesa", "card"], desc: "Beautiful 2-bedroom cottage right on the beach. Perfect private retreat with high-speed internet and security." },
@@ -66,7 +62,6 @@ const DEMO_LISTINGS = [
 
 const kes = (n) => `KSh ${Number(n).toLocaleString("en-KE")}`;
 
-/* ---------- Theme hook (System Theme focus) ---------- */
 function useTheme() {
   const [isMobile, setIsMobile] = useState(false);
   const [systemTheme, setSystemTheme] = useState("light");
@@ -97,8 +92,6 @@ function useTheme() {
     };
   }, []);
 
-  // Mobile MUST NOT have theme manual override; auto-adapt to system.
-  // Desktop respects manual override, falling back to system theme.
   const theme = isMobile ? systemTheme : (manualTheme || systemTheme);
 
   useEffect(() => {
@@ -124,9 +117,6 @@ function useTheme() {
   return { theme, isMobile, manualTheme, toggle, selectTheme };
 }
 
-/* ====================================================================
-   PayMate Brand Header Logo (P + POS SVG + ayMate)
-   ==================================================================== */
 function PayMateLogo({ size = "nav" }) {
   const isNav = size === "nav";
   const pSize = isNav ? "text-[20px]" : "text-[28px]";
@@ -176,9 +166,6 @@ function PayMateLogo({ size = "nav" }) {
   );
 }
 
-/* ====================================================================
-   Dashboard Component
-   ==================================================================== */
 function Dashboard({ listings, onNewListing, onSelectListing, theme, manualTheme, onSelectTheme, isMobile }) {
   const [query, setQuery] = useState("");
   const [sector, setSector] = useState("all");
@@ -205,7 +192,7 @@ function Dashboard({ listings, onNewListing, onSelectListing, theme, manualTheme
 
   return (
     <div className="flex flex-col md:flex-row h-full w-full">
-      {/* Desktop Sidebar */}
+      {}
       <div
         className="hidden md:flex md:flex-col md:w-60 md:shrink-0 md:py-6 md:px-5 md:gap-1.5"
         style={{
@@ -240,9 +227,9 @@ function Dashboard({ listings, onNewListing, onSelectListing, theme, manualTheme
         </button>
       </div>
 
-      {/* Main Column */}
+      {}
       <div className="flex-1 flex flex-col min-w-0 h-full relative">
-        {/* 44px top navigation bar */}
+        {}
         <div
           className="flex items-center justify-between px-5 md:px-8 h-[44px] shrink-0"
           style={{
@@ -252,7 +239,7 @@ function Dashboard({ listings, onNewListing, onSelectListing, theme, manualTheme
             borderBottom: "0.5px solid var(--border)",
           }}
         >
-          {/* Mobile view brand */}
+          {}
           <div className="md:hidden flex items-center">
             <PayMateLogo size="nav" />
           </div>
@@ -262,7 +249,7 @@ function Dashboard({ listings, onNewListing, onSelectListing, theme, manualTheme
           </h2>
 
           <div className="flex items-center gap-3.5">
-            {/* Desktop Theme Selector (Segmented control) */}
+            {}
             {!isMobile && (
               <div className="theme-segmented">
                 <button
@@ -289,7 +276,7 @@ function Dashboard({ listings, onNewListing, onSelectListing, theme, manualTheme
               </div>
             )}
 
-            {/* Notification bell */}
+            {}
             <button
               className="relative w-8 h-8 rounded-full flex items-center justify-center"
               style={{
@@ -303,7 +290,7 @@ function Dashboard({ listings, onNewListing, onSelectListing, theme, manualTheme
           </div>
         </div>
 
-        {/* Statistics section */}
+        {}
         <div className="grid grid-cols-3 gap-3 md:gap-4 px-5 md:px-8 mt-5 shrink-0 md:max-w-2xl">
           <div
             className="rounded-2xl p-4 flex flex-col gap-1"
@@ -346,7 +333,7 @@ function Dashboard({ listings, onNewListing, onSelectListing, theme, manualTheme
           </div>
         </div>
 
-        {/* Search + filter bar */}
+        {}
         <div className="flex flex-col md:flex-row md:items-center gap-3.5 px-5 md:px-8 mt-5 shrink-0">
           <div
             className="flex items-center gap-2.5 px-3.5 py-3 rounded-xl md:max-w-xs w-full"
@@ -401,7 +388,7 @@ function Dashboard({ listings, onNewListing, onSelectListing, theme, manualTheme
           </div>
         </div>
 
-        {/* Glass-style listing cards */}
+        {}
         <div className="flex-1 overflow-y-auto scrollbar-thin px-5 md:px-8 mt-4 pb-28 md:pb-8">
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
             {filtered.length === 0 && (
@@ -460,7 +447,7 @@ function Dashboard({ listings, onNewListing, onSelectListing, theme, manualTheme
           </div>
         </div>
 
-        {/* Mobile floating button */}
+        {}
         <button
           onClick={onNewListing}
           className="fab-btn md:hidden absolute right-5 bottom-20 w-14 h-14 rounded-full flex items-center justify-center z-10"
@@ -473,7 +460,7 @@ function Dashboard({ listings, onNewListing, onSelectListing, theme, manualTheme
           <Plus size={24} />
         </button>
 
-        {/* Mobile bottom tabs bar */}
+        {}
         <div
           className="md:hidden shrink-0 flex items-center justify-around py-3 px-5 mobile-nav-safe"
           style={{
@@ -495,9 +482,6 @@ function Dashboard({ listings, onNewListing, onSelectListing, theme, manualTheme
   );
 }
 
-/* ====================================================================
-   Booking Detail Sheet / Modal (Tappable Bookings implementation)
-   ==================================================================== */
 function ListingDetailModal({ listing, onClose, isMobile }) {
   if (!listing) return null;
   const cat = catById(listing.categoryId);
@@ -593,9 +577,6 @@ function ListingDetailModal({ listing, onClose, isMobile }) {
   );
 }
 
-/* ====================================================================
-   Booking / listing creation form
-   ==================================================================== */
 function BookingForm({ onBack, onCreate, isMobile }) {
   const [name, setName]                 = useState("");
   const [category, setCategory]         = useState(null);
@@ -657,7 +638,7 @@ function BookingForm({ onBack, onCreate, isMobile }) {
           border: "0.5px solid var(--border)",
         }}
       >
-        {/* top navigation bar (44px matching Kinsley specifications) */}
+        {}
         <div
           className="flex items-center justify-between px-5 h-[44px] shrink-0"
           style={{
@@ -847,7 +828,7 @@ function BookingForm({ onBack, onCreate, isMobile }) {
           </div>
         )}
 
-        {/* Bottom Sheet Category Picker */}
+        {}
         {showPicker && (
           <div
             className="bottom-sheet-overlay active"
@@ -892,9 +873,6 @@ function BookingForm({ onBack, onCreate, isMobile }) {
   );
 }
 
-/* ====================================================================
-   App Shell Component
-   ==================================================================== */
 export default function App() {
   const [view, setView] = useState("dashboard");
   const [listings, setListings] = useState(DEMO_LISTINGS);
@@ -924,7 +902,7 @@ export default function App() {
             <BookingForm onBack={() => setView("dashboard")} onCreate={handleCreate} isMobile={isMobile} />
           )}
 
-          {/* Details bottom sheet (mobile) / modal (desktop) */}
+          {}
           {selectedListing && (
             <ListingDetailModal
               listing={selectedListing}

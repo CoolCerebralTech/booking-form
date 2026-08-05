@@ -1,24 +1,17 @@
 @import "tailwindcss";
 
-/* ============================================================
-   PayMate — iOS Liquid Glass Design System
-   Matched to Kinsley's reference (home.html)
-   ============================================================ */
-
 :root {
-  /* Primary green */
+  
   --green: #22c55e;
   --green-light: #34c759;
   --green-mid: #2fbe58;
   --green-deep: #16803d;
 
-  /* Text */
   --text-primary: #000000;
   --text-secondary: #3a3a3c;
   --text-tertiary: #8e8e93;
   --text-muted: #6b7280;
 
-  /* Surfaces */
   --bg-body: #f5f5f7;
   --bg-card: rgba(255, 255, 255, 0.72);
   --surface: rgba(255, 255, 255, 0.72);
@@ -26,7 +19,6 @@
   --border: rgba(0, 0, 0, 0.08);
   --border-strong: rgba(0, 0, 0, 0.12);
 
-  /* Glass tokens */
   --glass-bg: rgba(255, 255, 255, 0.45);
   --glass-bg-card: rgba(255, 255, 255, 0.72);
   --glass-border: rgba(255, 255, 255, 0.6);
@@ -34,7 +26,6 @@
   --glass-shadow: 0 8px 32px rgba(0,0,0,0.10);
   --glass-blur: blur(24px) saturate(180%);
 
-  /* Themed glass surfaces (mapped by JS) */
   --glass-card: rgba(255, 255, 255, 0.72);
   --glass-header: rgba(255, 255, 255, 0.72);
   --glass-sidebar: rgba(255, 255, 255, 0.72);
@@ -42,10 +33,8 @@
   --glass-input: rgba(118, 118, 128, 0.08);
   --glass-sheet: rgba(255, 255, 255, 0.95);
 
-  /* Nav glass gradient */
   --nav-bg: linear-gradient(135deg, rgba(34,197,94,0.12) 0%, rgba(34,197,94,0.04) 40%, rgba(255,255,255,0.6) 80%, rgba(255,255,255,0.7) 100%);
 
-  /* Accent */
   --accent: #22c55e;
   --accent-dark: #34c759;
   --accent-dim: #28A745;
@@ -53,31 +42,25 @@
   --gold: #FF9500;
   --danger: #FF3B30;
 
-  /* Pill */
   --pill-bg: rgba(34, 197, 94, 0.15);
   --pill-text: #16a34a;
 
-  /* Shadows */
   --shadow-sm: 0 2px 8px rgba(0,0,0,0.04), 0 0 0 0.5px rgba(0,0,0,0.04);
   --shadow-md: 0 8px 24px rgba(0,0,0,0.08), 0 0 0 0.5px rgba(0,0,0,0.04);
   --shadow-lg: 0 24px 48px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.04);
   --shadow-green: 0 8px 32px rgba(34, 197, 94, 0.18);
 
-  /* Radius */
   --radius-sm: 14px;
   --radius-md: 20px;
   --radius-lg: 24px;
   --radius-xl: 32px;
 
-  /* Text semantic */
   --text: #1c1c1e;
   --text-muted-2: #8E8E93;
 
-  /* Sheet */
   --sheet-bg: rgba(255, 255, 255, 0.95);
   --sheet-blur: blur(40px) saturate(200%);
 
-  /* Icon material */
   --icon-fill: var(--green);
   --icon-edge: color-mix(in srgb, var(--green) 45%, black 55%);
   --icon-outline: color-mix(in srgb, var(--green-deep) 70%, black 30%);
@@ -85,9 +68,6 @@
   --icon-key: color-mix(in srgb, var(--green) 8%, white 92%);
 }
 
-/* ============================================================
-   DARK THEME
-   ============================================================ */
 [data-theme="dark"] {
   --green: #34c759;
   --text-primary: #ffffff;
@@ -141,9 +121,6 @@
   --icon-key: color-mix(in srgb, var(--green) 10%, #d7ece0 90%);
 }
 
-/* ============================================================
-   BASE
-   ============================================================ */
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
@@ -170,9 +147,6 @@ body {
 
 html, body, #root { height: 100%; }
 
-/* ============================================================
-   PAYMATE LOGO
-   ============================================================ */
 .logo-wrapper {
   display: inline-flex;
   flex-direction: column;
@@ -236,9 +210,6 @@ html, body, #root { height: 100%; }
   width: 12px;
 }
 
-/* ============================================================
-   GGLASS NAV (44px top nav)
-   ============================================================ */
 .topnav {
   background: var(--nav-bg);
   backdrop-filter: blur(18px) saturate(180%);
@@ -250,7 +221,6 @@ html, body, #root { height: 100%; }
   border-bottom-color: rgba(52, 199, 89, 0.20);
 }
 
-/* Nav links */
 .nav-link {
   transition: all 0.2s ease;
   color: var(--text-secondary);
@@ -261,9 +231,6 @@ html, body, #root { height: 100%; }
 }
 .nav-link:hover { color: var(--text-primary); background: rgba(34, 197, 94, 0.10); }
 
-/* ============================================================
-   BUTTONS — iOS 26 Liquid Glass
-   ============================================================ */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -348,9 +315,6 @@ html, body, #root { height: 100%; }
 }
 .btn-secondary:active { transform: scale(0.96); }
 
-/* ============================================================
-   GLASS CARDS
-   ============================================================ */
 .glass-card {
   background: var(--glass-bg-card);
   backdrop-filter: var(--glass-blur);
@@ -374,9 +338,6 @@ html, body, #root { height: 100%; }
 }
 .glass-card > * { position: relative; z-index: 1; }
 
-/* ============================================================
-   BOTTOM SHEET (iOS style — mobile only)
-   ============================================================ */
 .bottom-sheet-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
@@ -419,7 +380,6 @@ html, body, #root { height: 100%; }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Desktop centered modal */
 @media (min-width: 768px) {
   .bottom-sheet-overlay {
     align-items: center;
@@ -432,9 +392,6 @@ html, body, #root { height: 100%; }
   }
 }
 
-/* ============================================================
-   THEME TOGGLE — Segmented Control (desktop only)
-   ============================================================ */
 .theme-segmented {
   display: flex;
   align-items: center;
@@ -463,9 +420,6 @@ html, body, #root { height: 100%; }
   box-shadow: 0 2px 6px rgba(52, 199, 89, 0.35);
 }
 
-/* ============================================================
-   FORM INPUTS
-   ============================================================ */
 .field-input {
   background: var(--glass-input);
   border: 0.5px solid var(--border);
@@ -482,9 +436,6 @@ html, body, #root { height: 100%; }
 .field-input.err { border-color: var(--danger); }
 .field-input::placeholder { color: var(--text-tertiary); }
 
-/* ============================================================
-   ANIMATIONS
-   ============================================================ */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -517,9 +468,6 @@ html, body, #root { height: 100%; }
 .slide-in { animation: slideIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .sheet-up { animation: sheetUp 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-/* ============================================================
-   INTERACTIVE HELPERS
-   ============================================================ */
 .cat-row { transition: background 120ms ease; cursor: pointer; }
 .cat-row:hover { background: var(--glass-input); }
 
@@ -556,12 +504,10 @@ html, body, #root { height: 100%; }
 .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
 .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 
-/* Focus visible */
 input:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visible {
   outline: none;
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .slide-up, .pop-in, .fade-in, .slide-in, .fade-up, .sheet-up,
   .stepper-btn, .submit-btn, .fab-btn, .listing-card, .glass-card {
@@ -570,7 +516,6 @@ input:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-
   }
 }
 
-/* Mobile button sizing */
 @media (max-width: 640px) {
   .btn-primary, .btn-secondary {
     padding: 12px 16px;
@@ -580,7 +525,6 @@ input:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-
   }
 }
 
-/* Safe area for iOS */
 @supports (padding: max(0px)) {
   .mobile-nav-safe {
     padding-bottom: max(12px, env(safe-area-inset-bottom));
